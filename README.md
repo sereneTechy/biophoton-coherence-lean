@@ -50,4 +50,4 @@ lake build
 
 - **Language:** Lean 4 (Pure Core, zero external dependencies, zero `sorry` axioms).
 - **Status:** Verified cleanly in the Lean 4 compiler (`No messages`).
-- *Note: Formalized through human–AI collaboration.*
+- **Note:** Formalized through human–AI collaboration using **Google Gemini**

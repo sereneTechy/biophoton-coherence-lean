@@ -23,17 +23,22 @@ Using exact rational rate arithmetic (`PosRate`), we formalize a coupled lattice
 Repository Structure
 
 • BiophotonCoherence.lean — Core formalization of Dicke superradiance (critical_threshold) and coherence timescale survival (timescale_survival) using exact rational rate arithmetic (PosRate).
+
 • BiophotonNumerical.lean — Numerical instantiation and rational bound checks for physiological parameters.
+
 • MicrotubuleWaveguide.lean — Waveguide mode and optical confinement proofs for microtubule networks.
+
 • NOTES.md — Mathematical derivations, parameter references, and research notes.
 
 Building Locally
 
 bash
 git clone https://github.com/sereneTechy/biophoton-coherence-lean.git
+
 cd biophoton-coherence-lean
 lake build
 Use code with caution.
+
 ## Verification
 
 - **Language:** Lean 4 (Pure Core, zero external dependencies, zero `sorry` axioms).

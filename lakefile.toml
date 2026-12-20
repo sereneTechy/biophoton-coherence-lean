@@ -6,3 +6,6 @@ name = "BiophotonCoherence"
 
 [[lean_lib]]
 name = "BiophotonNumerical"
+
+[[lean_lib]]
+name = "MicrotubuleWaveguide"

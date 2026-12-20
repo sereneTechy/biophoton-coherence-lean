@@ -3,7 +3,8 @@ defaultTargets = [
   "BiophotonCoherence",
   "BiophotonNumerical",
   "MicrotubuleWaveguide",
-  "AnestheticDecoherence"
+  "AnestheticDecoherence",
+  "BiophotonChannelCapacity"
 ]
 
 [[lean_lib]]
@@ -17,3 +18,6 @@ name = "MicrotubuleWaveguide"
 
 [[lean_lib]]
 name = "AnestheticDecoherence"
+
+[[lean_lib]]
+name = "BiophotonChannelCapacity"

@@ -31,9 +31,13 @@ theorem snr_exceeds_unity (C : OpticalChannel)
     PosRate.lt
       { num := 1, den := 1, h_num := by decide, h_den := by decide }
       (channelSNR C) :=
-  Nat.one_mul (C.signal_rate.den * C.noise_rate.num) ▸
-  (Nat.mul_one (C.signal_rate.num * C.noise_rate.den)).symm ▸
-  h_sig
+  Eq.subst
+    (motive := fun x => x < (C.signal_rate.num * C.noise_rate.den) * 1)
+    (Nat.one_mul (C.signal_rate.den * C.noise_rate.num))
+    (Eq.subst
+      (motive := fun y => C.signal_rate.den * C.noise_rate.num < y)
+      (Nat.mul_one (C.signal_rate.num * C.noise_rate.den))
+      h_sig)
 
 /-- Theorem 2 (Bandwidth-Guaranteed Capacity):
     Under SNR > 1, the Shannon-Hartley optical channel capacity

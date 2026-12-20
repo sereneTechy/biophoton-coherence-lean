@@ -1,4 +1,5 @@
-[![Lean 4 Proof Verification](https://github.com)](https://github.com)
+[![Lean 4 Proof Verification](https://github.com/sereneTechy/biophoton-coherence-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/sereneTechy/biophoton-coherence-lean/actions/workflows/lean.yml)
+
 
 
 # Formal Verification of Cellular Biophoton Superradiance Coherence in Lean 4

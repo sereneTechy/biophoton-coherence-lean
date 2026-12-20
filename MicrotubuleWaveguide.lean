@@ -27,9 +27,8 @@ theorem guided_optical_mode_exists (W : DielectricWaveguide) :
     PosRate.lt (criticalSinSq W)
       { num := 1, den := 1, h_num := by decide, h_den := by decide } := by
   dsimp only [PosRate.lt, criticalSinSq]
-  rw [Nat.mul_one, Nat.one_mul]
+  rw [Nat.mul_one, Nat.one_mul, Nat.mul_comm W.n_clad_sq.den W.n_core_sq.num]
   exact W.h_index_contrast
-
 
 /-- Physiological Microtubule Optical Waveguide:
     - Tubulin protein wall: n_core = 1.51  -> n_core^2 = 22801 / 10000

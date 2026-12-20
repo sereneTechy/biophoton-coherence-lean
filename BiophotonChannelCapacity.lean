@@ -22,7 +22,7 @@ theorem snr_exceeds_unity (C : OpticalChannel)
       { num := 1, den := 1, h_num := by decide, h_den := by decide }
       (channelSNR C) := by
   dsimp only [PosRate.lt, channelSNR] at *
-  rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm]
+  rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm C.signal_rate.den C.noise_rate.num]
   exact h_sig
 
 theorem channel_capacity_exceeds_target (C : OpticalChannel)

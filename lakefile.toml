@@ -3,3 +3,6 @@ defaultTargets = ["BiophotonCoherence"]
 
 [[lean_lib]]
 name = "BiophotonCoherence"
+
+[[lean_lib]]
+name = "BiophotonNumerical"

@@ -2,9 +2,16 @@
 
 
 
-# Formal Verification of Cellular Biophoton Superradiance Coherence in Lean 4
+A zero-dependency, machine-checked **Lean 4** formalization establishing the mathematical feasibility of biophoton signaling across warm neuronal microtubules.
 
-This repository contains a zero-dependency, machine-checked formal proof in **Lean 4** (`BiophotonCoherence.lean`) establishing the mathematical feasibility of collective optical signaling in warm cellular microtubule networks.
+## Verified Theorems
+
+1. **Superradiance Threshold (`BiophotonCoherence.lean`):** Collective Dicke superradiant emission ($\Gamma_{\text{SR}} = N \gamma_0$) outruns thermal decoherence ($\gamma_{\text{th}}$) above a finite cluster size $N_0$, ensuring optical emission finishes before thermal dephasing ($\tau_{\text{SR}} < \tau_{\text{th}}$).
+2. **310 K Physiological Bound (`BiophotonNumerical.lean`):** Evaluates tryptophan UV fluorescence against $310\text{ K}$ thermal noise, verifying coherence survival for clusters of $N \ge 21,534$ chromophores.
+3. **Waveguide Trapping (`MicrotubuleWaveguide.lean`):** Proves total internal reflection inside tubulin protein walls ($n \approx 1.51$) surrounded by cellular water ($n \approx 1.33$).
+4. **Anesthetic Disruption (`AnestheticDecoherence.lean`):** Proves that a 50% dampening of dipole coupling collapses coherence in an $N = 21,534$ cluster at $310\text{ K}$.
+5. **Optical Channel Bandwidth (`BiophotonChannelCapacity.lean`):** Proves Shannon-Hartley channel capacity across a microtubule waveguide exceeds $100\text{ kbps}$ at $\text{SNR} = 10$.
+
 
 ## What Is Proven
 

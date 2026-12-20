@@ -15,12 +15,9 @@ structure AnestheticPerturbation where
     and re-association `(N * a) * b < (N * c) * d`. -/
 theorem mul_assoc_lt {N a b c d : Nat}
     (hN : 0 < N) (h : a * b < c * d) :
-    (N * a) * b < (N * c) * d :=
-  Eq.subst (motive := fun x => x < (N * c) * d)
-    (Nat.mul_assoc N a b).symm
-    (Eq.subst (motive := fun y => N * (a * b) < y)
-      (Nat.mul_assoc N c d).symm
-      (Nat.mul_lt_mul_of_pos_left h hN))
+    (N * a) * b < (N * c) * d := by
+  rw [Nat.mul_assoc, Nat.mul_assoc]
+  exact Nat.mul_lt_mul_of_pos_left h hN
 
 /-- Theorem 1 (Superradiant Rate Suppression):
     Dampening single-chromophore dipole coupling strictly reduces

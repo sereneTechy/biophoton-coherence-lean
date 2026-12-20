@@ -1,5 +1,10 @@
 name = "BiophotonCoherence"
-defaultTargets = ["BiophotonCoherence", "BiophotonNumerical", "MicrotubuleWaveguide"]
+defaultTargets = [
+  "BiophotonCoherence",
+  "BiophotonNumerical",
+  "MicrotubuleWaveguide",
+  "AnestheticDecoherence"
+]
 
 [[lean_lib]]
 name = "BiophotonCoherence"
@@ -9,3 +14,6 @@ name = "BiophotonNumerical"
 
 [[lean_lib]]
 name = "MicrotubuleWaveguide"
+
+[[lean_lib]]
+name = "AnestheticDecoherence"

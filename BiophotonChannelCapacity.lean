@@ -23,6 +23,11 @@ structure OpticalChannel where
 @[reducible] def shannonLowerBound (C : OpticalChannel) : PosRate :=
   C.bandwidth
 
+/-- Helper: `1 * b < a * 1` whenever `b < a`. -/
+theorem one_mul_lt_mul_one {a b : Nat} (h : b < a) : 1 * b < a * 1 := by
+  rw [Nat.one_mul, Nat.mul_one]
+  exact h
+
 /-- Theorem 1 (Signal-to-Noise Dominance):
     Whenever guided biophoton arrivals exceed background cellular noise
     (lambda_sig > lambda_noise), the optical SNR strictly exceeds 1. -/
@@ -31,13 +36,7 @@ theorem snr_exceeds_unity (C : OpticalChannel)
     PosRate.lt
       { num := 1, den := 1, h_num := by decide, h_den := by decide }
       (channelSNR C) :=
-  Eq.subst
-    (motive := fun x => x < (C.signal_rate.num * C.noise_rate.den) * 1)
-    (Nat.one_mul (C.signal_rate.den * C.noise_rate.num))
-    (Eq.subst
-      (motive := fun y => C.signal_rate.den * C.noise_rate.num < y)
-      (Nat.mul_one (C.signal_rate.num * C.noise_rate.den))
-      h_sig)
+  one_mul_lt_mul_one h_sig
 
 /-- Theorem 2 (Bandwidth-Guaranteed Capacity):
     Under SNR > 1, the Shannon-Hartley optical channel capacity

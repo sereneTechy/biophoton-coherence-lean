@@ -1,5 +1,6 @@
 [![Lean 4 Proof Verification](https://github.com)](https://github.com)
 
+
 # Formal Verification of Cellular Biophoton Superradiance Coherence in Lean 4
 
 This repository contains a zero-dependency, machine-checked formal proof in **Lean 4** (`BiophotonCoherence.lean`) establishing the mathematical feasibility of collective optical signaling in warm cellular microtubule networks.

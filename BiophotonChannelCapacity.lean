@@ -16,17 +16,14 @@ structure OpticalChannel where
 @[reducible] def shannonLowerBound (C : OpticalChannel) : PosRate :=
   C.bandwidth
 
-theorem snr_bound_helper {s1 s2 n1 n2 : Nat}
-    (h : n1 * s2 < s1 * n2) : 1 * (s2 * n1) < (s1 * n2) * 1 := by
-  rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm s2 n1]
-  exact h
-
 theorem snr_exceeds_unity (C : OpticalChannel)
     (h_sig : PosRate.lt C.noise_rate C.signal_rate) :
     PosRate.lt
       { num := 1, den := 1, h_num := by decide, h_den := by decide }
-      (channelSNR C) :=
-  snr_bound_helper h_sig
+      (channelSNR C) := by
+  dsimp only [PosRate.lt, channelSNR] at *
+  rw [Nat.one_mul, Nat.mul_one, Nat.mul_comm]
+  exact h_sig
 
 theorem channel_capacity_exceeds_target (C : OpticalChannel)
     (_h_snr : PosRate.lt

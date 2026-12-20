@@ -21,7 +21,11 @@ theorem snr_exceeds_unity (C : OpticalChannel)
     PosRate.lt
       { num := 1, den := 1, h_num := by decide, h_den := by decide }
       (channelSNR C) := by
-  simpa [PosRate.lt, channelSNR, Nat.one_mul, Nat.mul_one, Nat.mul_comm] using h_sig
+  have h1 : C.signal_rate.den * C.noise_rate.num < C.signal_rate.num * C.noise_rate.den := by
+    rw [Nat.mul_comm]
+    exact h_sig
+  change 1 * (C.signal_rate.den * C.noise_rate.num) < (C.signal_rate.num * C.noise_rate.den) * 1
+  omega
 
 theorem channel_capacity_exceeds_target (C : OpticalChannel)
     (_h_snr : PosRate.lt
@@ -29,8 +33,8 @@ theorem channel_capacity_exceeds_target (C : OpticalChannel)
       (channelSNR C))
     (target_bps : PosRate)
     (h_bw : PosRate.lt target_bps C.bandwidth) :
-    PosRate.lt target_bps (shannonLowerBound C) :=
-  h_bw
+    PosRate.lt target_bps (shannonLowerBound C) := by
+  exact h_bw
 
 def physiologicalOpticalChannel : OpticalChannel where
   bandwidth   := { num := 1000000, den := 1, h_num := by decide, h_den := by decide }
